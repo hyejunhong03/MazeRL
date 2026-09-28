@@ -1,0 +1,39 @@
+{
+  "policy": "runs/bc4000_seed2",
+  "test_set": "perfect",
+  "sampled": true,
+  "results": {
+    "5": {
+      "success": 1.0,
+      "spl": 1.0,
+      "collisions": 0.0,
+      "steps": 6.0,
+      "path_ratio": 1.0,
+      "n": 200
+    },
+    "7": {
+      "success": 1.0,
+      "spl": 0.9997058823529411,
+      "collisions": 0.005,
+      "steps": 14.635,
+      "path_ratio": 1.0003125,
+      "n": 200
+    },
+    "9": {
+      "success": 1.0,
+      "spl": 0.9957396491737981,
+      "collisions": 0.045,
+      "steps": 26.035,
+      "path_ratio": 1.0045748418248417,
+      "n": 200
+    },
+    "11": {
+      "success": 0.765,
+      "spl": 0.5821615724750623,
+      "collisions": 40.31,
+      "steps": 139.355,
+      "path_ratio": 1.8048889113758602,
+      "n": 200
+    }
+  }
+}

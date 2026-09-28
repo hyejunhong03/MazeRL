@@ -1,0 +1,39 @@
+{
+  "policy": "runs/dagger_seed1",
+  "test_set": "loops10",
+  "sampled": false,
+  "results": {
+    "5": {
+      "success": 0.91,
+      "spl": 0.91,
+      "collisions": 6.57,
+      "steps": 12.21,
+      "path_ratio": 1.0,
+      "n": 200
+    },
+    "7": {
+      "success": 0.75,
+      "spl": 0.745,
+      "collisions": 33.625,
+      "steps": 47.68,
+      "path_ratio": 1.0111111111111113,
+      "n": 200
+    },
+    "9": {
+      "success": 0.45,
+      "spl": 0.4370475635475636,
+      "collisions": 93.54,
+      "steps": 144.92,
+      "path_ratio": 1.0371308321308321,
+      "n": 200
+    },
+    "11": {
+      "success": 0.045,
+      "spl": 0.04413043478260869,
+      "collisions": 201.6,
+      "steps": 348.455,
+      "path_ratio": 1.0233918128654969,
+      "n": 200
+    }
+  }
+}
