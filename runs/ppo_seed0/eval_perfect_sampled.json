@@ -1,0 +1,38 @@
+{
+  "policy": "runs/ppo_seed0/model.pt (sampled)",
+  "test_set": "perfect",
+  "results": {
+    "5": {
+      "success": 0.475,
+      "spl": 0.08521384492101042,
+      "collisions": 42.69,
+      "steps": 59.28,
+      "path_ratio": 6.984210526315791,
+      "n": 200
+    },
+    "7": {
+      "success": 0.625,
+      "spl": 0.1337747880706185,
+      "collisions": 56.98,
+      "steps": 104.66,
+      "path_ratio": 5.589142857142858,
+      "n": 200
+    },
+    "9": {
+      "success": 0.02,
+      "spl": 0.0027524497934141145,
+      "collisions": 129.085,
+      "steps": 241.73,
+      "path_ratio": 7.8625,
+      "n": 200
+    },
+    "11": {
+      "success": 0.01,
+      "spl": 0.0011704422869471412,
+      "collisions": 186.26,
+      "steps": 362.445,
+      "path_ratio": 8.56578947368421,
+      "n": 200
+    }
+  }
+}

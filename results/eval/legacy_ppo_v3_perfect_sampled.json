@@ -1,0 +1,38 @@
+{
+  "policy": "results/ppo_maze_model_v3.pt (sampled)",
+  "test_set": "perfect",
+  "results": {
+    "5": {
+      "success": 0.73,
+      "spl": 0.2186732680050806,
+      "collisions": 26.635,
+      "steps": 41.815,
+      "path_ratio": 4.923515981735159,
+      "n": 200
+    },
+    "7": {
+      "success": 0.22,
+      "spl": 0.0383969874317919,
+      "collisions": 77.47,
+      "steps": 135.53,
+      "path_ratio": 6.463812229437229,
+      "n": 200
+    },
+    "9": {
+      "success": 0.025,
+      "spl": 0.003377375533922823,
+      "collisions": 129.055,
+      "steps": 241.995,
+      "path_ratio": 7.435714285714286,
+      "n": 200
+    },
+    "11": {
+      "success": 0.01,
+      "spl": 0.0011646366350883978,
+      "collisions": 190.985,
+      "steps": 362.455,
+      "path_ratio": 8.858660130718954,
+      "n": 200
+    }
+  }
+}

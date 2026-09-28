@@ -1,0 +1,38 @@
+{
+  "policy": "results/ppo_maze_model_v3.pt",
+  "test_set": "loops10",
+  "results": {
+    "5": {
+      "success": 0.0,
+      "spl": 0.0,
+      "collisions": 73.48,
+      "steps": 75.0,
+      "path_ratio": NaN,
+      "n": 200
+    },
+    "7": {
+      "success": 0.0,
+      "spl": 0.0,
+      "collisions": 141.97,
+      "steps": 147.0,
+      "path_ratio": NaN,
+      "n": 200
+    },
+    "9": {
+      "success": 0.0,
+      "spl": 0.0,
+      "collisions": 222.105,
+      "steps": 243.0,
+      "path_ratio": NaN,
+      "n": 200
+    },
+    "11": {
+      "success": 0.0,
+      "spl": 0.0,
+      "collisions": 352.27,
+      "steps": 363.0,
+      "path_ratio": NaN,
+      "n": 200
+    }
+  }
+}

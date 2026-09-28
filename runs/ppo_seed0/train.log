@@ -1,0 +1,54 @@
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  🏗️  Curriculum Level 1/4: 5×5
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Episode  250/1500 │ Reward:   12.20 │ Success:  98.0% │ Steps: 9,805 │ Time: 4s
+  Episode  500/1500 │ Reward:   14.01 │ Success: 100.0% │ Steps: 13,417 │ Time: 5s
+  Episode  750/1500 │ Reward:   14.29 │ Success: 100.0% │ Steps: 16,126 │ Time: 6s
+  Episode 1000/1500 │ Reward:   14.47 │ Success: 100.0% │ Steps: 18,286 │ Time: 7s
+  Episode 1250/1500 │ Reward:   14.67 │ Success: 100.0% │ Steps: 20,154 │ Time: 8s
+  Episode 1500/1500 │ Reward:   14.79 │ Success: 100.0% │ Steps: 21,780 │ Time: 8s
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  🏗️  Curriculum Level 2/4: 7×7
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Episode  250/1500 │ Reward:  -12.92 │ Success:  22.0% │ Steps: 57,164 │ Time: 22s
+  Episode  500/1500 │ Reward:   -7.90 │ Success:  40.0% │ Steps: 89,341 │ Time: 34s
+  Episode  750/1500 │ Reward:    1.16 │ Success:  72.0% │ Steps: 113,282 │ Time: 42s
+  Episode 1000/1500 │ Reward:    7.03 │ Success:  90.0% │ Steps: 133,013 │ Time: 50s
+  Episode 1250/1500 │ Reward:    7.31 │ Success:  86.0% │ Steps: 147,888 │ Time: 55s
+  Episode 1500/1500 │ Reward:    9.66 │ Success:  92.0% │ Steps: 160,215 │ Time: 59s
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  🏗️  Curriculum Level 3/4: 9×9
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Episode  250/1500 │ Reward:  -31.50 │ Success:   0.0% │ Steps: 220,965 │ Time: 81s
+  Episode  500/1500 │ Reward:  -29.69 │ Success:   4.0% │ Steps: 281,401 │ Time: 103s
+  Episode  750/1500 │ Reward:  -29.24 │ Success:   8.0% │ Steps: 341,720 │ Time: 125s
+  Episode 1000/1500 │ Reward:  -29.11 │ Success:   6.0% │ Steps: 402,266 │ Time: 147s
+  Episode 1250/1500 │ Reward:  -30.38 │ Success:   4.0% │ Steps: 462,806 │ Time: 169s
+  Episode 1500/1500 │ Reward:  -29.78 │ Success:   4.0% │ Steps: 523,169 │ Time: 192s
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  🏗️  Curriculum Level 4/4: 11×11
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Episode  250/1500 │ Reward:  -45.32 │ Success:   2.0% │ Steps: 613,842 │ Time: 224s
+  Episode  500/1500 │ Reward:  -46.99 │ Success:   0.0% │ Steps: 704,592 │ Time: 256s
+  Episode  750/1500 │ Reward:  -46.04 │ Success:   0.0% │ Steps: 795,342 │ Time: 289s
+  Episode 1000/1500 │ Reward:  -45.86 │ Success:   0.0% │ Steps: 886,082 │ Time: 321s
+  Episode 1250/1500 │ Reward:  -45.44 │ Success:   0.0% │ Steps: 976,832 │ Time: 353s
+  Episode 1500/1500 │ Reward:  -45.46 │ Success:   0.0% │ Steps: 1,067,572 │ Time: 385s
+
+✅ Training complete! Total steps: 1,067,572 | Time: 385.1s
+[seed 0] test_perfect
+ size │    success% │        SPL% │    collisions │         steps │    path_ratio
+ 5×5  │         0.0 │         0.0 │         73.91 │         75.00 │           nan
+ 7×7  │         0.0 │         0.0 │        145.09 │        147.00 │           nan
+ 9×9  │         0.0 │         0.0 │        241.59 │        243.00 │           nan
+11×11 │         0.0 │         0.0 │        356.02 │        363.00 │           nan
+[seed 0] test_loops10
+ size │    success% │        SPL% │    collisions │         steps │    path_ratio
+ 5×5  │         0.0 │         0.0 │         73.96 │         75.00 │           nan
+ 7×7  │         0.0 │         0.0 │        142.38 │        147.00 │           nan
+ 9×9  │         0.0 │         0.0 │        236.48 │        243.00 │           nan
+11×11 │         0.0 │         0.0 │        350.34 │        363.00 │           nan
