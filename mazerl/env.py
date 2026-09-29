@@ -29,6 +29,8 @@ class MazeEnv:
       random_start  — start at a random cell instead of (1,1); goal is still
                       the BFS-furthest cell from the start
       rng           — a `random.Random` instance; None uses the global module
+      shaping_coef  — weight of the Manhattan-distance shaping term (0.1 in
+                      the original); 0 leaves only goal / wall / step rewards
     """
 
     WALL = 1
@@ -40,13 +42,14 @@ class MazeEnv:
     ACTION_NAMES = ['↑', '↓', '←', '→']
 
     def __init__(self, size=7, goal_reward=10.0, loop_prob=0.0,
-                 random_start=False, rng=None):
+                 random_start=False, rng=None, shaping_coef=0.1):
         assert size % 2 == 1 and size >= 5, "Maze size must be odd and >= 5"
         self.size = size
         self.goal_reward = goal_reward
         self.loop_prob = loop_prob
         self.random_start = random_start
         self.rng = rng if rng is not None else random
+        self.shaping_coef = shaping_coef
         self.maze = None
         self.agent_pos = None
         self.goal_pos = None
@@ -181,7 +184,7 @@ class MazeEnv:
         else:
             # Distance-based reward shaping
             new_dist = self._manhattan()
-            reward = -0.05 + 0.1 * (prev_dist - new_dist)
+            reward = -0.05 + self.shaping_coef * (prev_dist - new_dist)
 
         if self.steps >= self.max_steps:
             done = True

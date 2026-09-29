@@ -1,0 +1,22 @@
+{
+  "args": {
+    "seed": 2,
+    "obs": "map",
+    "expert": "privileged",
+    "demos": 4000,
+    "epochs": 30,
+    "dagger": false,
+    "dagger_init": 1000,
+    "dagger_rollouts": 500,
+    "dagger_epochs": 10,
+    "ppo": true,
+    "threads": 2
+  },
+  "train_success_last50": {
+    "5": 1.0,
+    "7": 0.92,
+    "9": 0.28,
+    "11": 0.0
+  },
+  "total_steps": 1037637
+}

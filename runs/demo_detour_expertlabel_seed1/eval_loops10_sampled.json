@@ -1,0 +1,39 @@
+{
+  "policy": "runs/demo_detour_expertlabel_seed1",
+  "test_set": "loops10",
+  "sampled": true,
+  "results": {
+    "5": {
+      "success": 0.91,
+      "spl": 0.9092857142857143,
+      "collisions": 6.59,
+      "steps": 12.215,
+      "path_ratio": 1.000915750915751,
+      "n": 200
+    },
+    "7": {
+      "success": 0.81,
+      "spl": 0.7464395411245259,
+      "collisions": 26.035,
+      "steps": 41.85,
+      "path_ratio": 1.3055776014109348,
+      "n": 200
+    },
+    "9": {
+      "success": 0.72,
+      "spl": 0.5969639079836037,
+      "collisions": 56.59,
+      "steps": 92.145,
+      "path_ratio": 1.5794096817534315,
+      "n": 200
+    },
+    "11": {
+      "success": 0.335,
+      "spl": 0.1585839726500014,
+      "collisions": 148.71,
+      "steps": 279.85,
+      "path_ratio": 3.9174965323147335,
+      "n": 200
+    }
+  }
+}

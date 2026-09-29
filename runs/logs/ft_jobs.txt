@@ -1,0 +1,21 @@
+--seed 0 --variant scratch
+--seed 0 --variant naive --init bc1000
+--seed 0 --variant warmup --init bc1000
+--seed 0 --variant warmup_kl --init bc1000
+--seed 0 --variant warmup_kl --init bc1000 --separate-critic --tag _sep
+--seed 0 --variant warmup --init bc1000 --separate-critic --lr 3e-5 --ent-coef 0 --tag _sep_lowlr
+--seed 0 --variant warmup_kl --init bc2000 --separate-critic --tag _sep
+--seed 1 --variant scratch
+--seed 1 --variant naive --init bc1000
+--seed 1 --variant warmup --init bc1000
+--seed 1 --variant warmup_kl --init bc1000
+--seed 1 --variant warmup_kl --init bc1000 --separate-critic --tag _sep
+--seed 1 --variant warmup --init bc1000 --separate-critic --lr 3e-5 --ent-coef 0 --tag _sep_lowlr
+--seed 1 --variant warmup_kl --init bc2000 --separate-critic --tag _sep
+--seed 2 --variant scratch
+--seed 2 --variant naive --init bc1000
+--seed 2 --variant warmup --init bc1000
+--seed 2 --variant warmup_kl --init bc1000
+--seed 2 --variant warmup_kl --init bc1000 --separate-critic --tag _sep
+--seed 2 --variant warmup --init bc1000 --separate-critic --lr 3e-5 --ent-coef 0 --tag _sep_lowlr
+--seed 2 --variant warmup_kl --init bc2000 --separate-critic --tag _sep

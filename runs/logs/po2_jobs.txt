@@ -1,0 +1,6 @@
+--seed 0 --obs fullmap --expert privileged
+--seed 0 --obs fullmap --expert privileged --fixed-start
+--seed 1 --obs fullmap --expert privileged
+--seed 1 --obs fullmap --expert privileged --fixed-start
+--seed 2 --obs fullmap --expert privileged
+--seed 2 --obs fullmap --expert privileged --fixed-start

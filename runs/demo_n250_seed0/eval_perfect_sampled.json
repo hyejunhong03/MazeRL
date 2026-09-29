@@ -1,0 +1,39 @@
+{
+  "policy": "runs/demo_n250_seed0",
+  "test_set": "perfect",
+  "sampled": true,
+  "results": {
+    "5": {
+      "success": 1.0,
+      "spl": 1.0,
+      "collisions": 0.0,
+      "steps": 6.0,
+      "path_ratio": 1.0,
+      "n": 200
+    },
+    "7": {
+      "success": 1.0,
+      "spl": 0.9997058823529411,
+      "collisions": 0.005,
+      "steps": 14.635,
+      "path_ratio": 1.0003125,
+      "n": 200
+    },
+    "9": {
+      "success": 0.685,
+      "spl": 0.5822740330485966,
+      "collisions": 62.055,
+      "steps": 103.98,
+      "path_ratio": 1.5423595868851343,
+      "n": 200
+    },
+    "11": {
+      "success": 0.04,
+      "spl": 0.020054360649395763,
+      "collisions": 258.755,
+      "steps": 354.575,
+      "path_ratio": 4.0943418560606055,
+      "n": 200
+    }
+  }
+}

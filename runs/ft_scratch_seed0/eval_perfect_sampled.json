@@ -1,0 +1,39 @@
+{
+  "policy": "runs/ft_scratch_seed0",
+  "test_set": "perfect",
+  "sampled": true,
+  "results": {
+    "5": {
+      "success": 1.0,
+      "spl": 0.7632295621045622,
+      "collisions": 1.54,
+      "steps": 8.31,
+      "path_ratio": 1.385,
+      "n": 200
+    },
+    "7": {
+      "success": 0.915,
+      "spl": 0.3257812605560932,
+      "collisions": 26.605,
+      "steps": 57.03,
+      "path_ratio": 3.308141425969295,
+      "n": 200
+    },
+    "9": {
+      "success": 0.01,
+      "spl": 0.0019324116743471582,
+      "collisions": 121.825,
+      "steps": 242.105,
+      "path_ratio": 6.048076923076923,
+      "n": 200
+    },
+    "11": {
+      "success": 0.01,
+      "spl": 0.0015974824977017183,
+      "collisions": 187.865,
+      "steps": 361.45,
+      "path_ratio": 6.275,
+      "n": 200
+    }
+  }
+}

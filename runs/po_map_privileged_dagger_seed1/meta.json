@@ -1,0 +1,70 @@
+{
+  "args": {
+    "seed": 1,
+    "obs": "map",
+    "expert": "privileged",
+    "demos": 4000,
+    "epochs": 30,
+    "dagger": true,
+    "dagger_init": 1000,
+    "dagger_rollouts": 500,
+    "dagger_epochs": 10,
+    "ppo": false,
+    "threads": 2
+  },
+  "curve": [
+    {
+      "labels": 66618,
+      "train_acc": 0.9942808250022517
+    },
+    {
+      "iter": 1,
+      "labels": 99254,
+      "beta": 0.5,
+      "rollout_success": 0.9115,
+      "train_acc": 0.99221190072577
+    },
+    {
+      "iter": 2,
+      "labels": 130821,
+      "beta": 0.25,
+      "rollout_success": 0.877,
+      "train_acc": 0.9905596196329336
+    },
+    {
+      "iter": 3,
+      "labels": 161839,
+      "beta": 0.125,
+      "rollout_success": 0.8485,
+      "train_acc": 0.9898726512158331
+    },
+    {
+      "iter": 4,
+      "labels": 191999,
+      "beta": 0.0625,
+      "rollout_success": 0.854,
+      "train_acc": 0.9895051536739171
+    },
+    {
+      "iter": 5,
+      "labels": 221834,
+      "beta": 0.03125,
+      "rollout_success": 0.8465,
+      "train_acc": 0.9887934221084235
+    },
+    {
+      "iter": 6,
+      "labels": 252230,
+      "beta": 0.015625,
+      "rollout_success": 0.863,
+      "train_acc": 0.9884510169299386
+    },
+    {
+      "iter": 7,
+      "labels": 281842,
+      "beta": 0.0078125,
+      "rollout_success": 0.834,
+      "train_acc": 0.9879648881123141
+    }
+  ]
+}

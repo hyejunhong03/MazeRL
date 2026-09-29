@@ -1,2 +1,4 @@
 __pycache__/
 runs/*/model.pt
+CLAUDE.md
+runs/logs/*.log

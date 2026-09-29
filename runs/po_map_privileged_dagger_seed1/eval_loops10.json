@@ -1,0 +1,39 @@
+{
+  "policy": "runs/po_map_privileged_dagger_seed1",
+  "test_set": "loops10",
+  "sampled": false,
+  "results": {
+    "5": {
+      "success": 1.0,
+      "spl": 1.0,
+      "collisions": 0.0,
+      "steps": 5.82,
+      "path_ratio": 1.0,
+      "n": 200
+    },
+    "7": {
+      "success": 0.945,
+      "spl": 0.9223928571428571,
+      "collisions": 1.35,
+      "steps": 21.295,
+      "path_ratio": 1.0369488536155202,
+      "n": 200
+    },
+    "9": {
+      "success": 0.82,
+      "spl": 0.7714262959262959,
+      "collisions": 18.055,
+      "steps": 63.23,
+      "path_ratio": 1.0820027364234681,
+      "n": 200
+    },
+    "11": {
+      "success": 0.455,
+      "spl": 0.4166430409975302,
+      "collisions": 86.605,
+      "steps": 213.105,
+      "path_ratio": 1.1168054728379464,
+      "n": 200
+    }
+  }
+}

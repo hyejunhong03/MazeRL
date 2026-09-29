@@ -1,0 +1,39 @@
+{
+  "policy": "runs/ft_bc1000_warmup_sep_lowlr_seed2",
+  "test_set": "perfect",
+  "sampled": true,
+  "results": {
+    "5": {
+      "success": 1.0,
+      "spl": 0.9992857142857143,
+      "collisions": 0.005,
+      "steps": 6.005,
+      "path_ratio": 1.0008333333333332,
+      "n": 200
+    },
+    "7": {
+      "success": 1.0,
+      "spl": 0.9815406186091171,
+      "collisions": 0.125,
+      "steps": 14.945,
+      "path_ratio": 1.021889880952381,
+      "n": 200
+    },
+    "9": {
+      "success": 0.97,
+      "spl": 0.8651696250784461,
+      "collisions": 3.875,
+      "steps": 36.22,
+      "path_ratio": 1.150508426281622,
+      "n": 200
+    },
+    "11": {
+      "success": 0.105,
+      "spl": 0.034315555668900835,
+      "collisions": 112.78,
+      "steps": 340.185,
+      "path_ratio": 3.880107375220157,
+      "n": 200
+    }
+  }
+}

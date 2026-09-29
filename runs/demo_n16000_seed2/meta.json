@@ -1,0 +1,15 @@
+{
+  "config": "n16000",
+  "seed": 2,
+  "demos_per_size": 16000,
+  "demonstrator": {},
+  "demo_stats": {
+    "episodes": 64000,
+    "labels": 1370352,
+    "nonoptimal_label_frac": 0.0,
+    "mean_len_ratio": 1.0
+  },
+  "epochs": 30,
+  "train_loss": 0.0068353979811826785,
+  "train_acc": 0.9976546172078415
+}

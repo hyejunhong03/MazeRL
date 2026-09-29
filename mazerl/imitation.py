@@ -54,18 +54,85 @@ class Dataset:
                 torch.as_tensor(np.array(self.mask)))
 
 
-def collect_expert_demos(dataset, sizes, n_per_size, rng, loop_prob=0.0):
-    """Roll out the expert from start to goal and record every state."""
+def collect_expert_demos(dataset, sizes, n_per_size, rng, loop_prob=0.0,
+                         noise_eps=0.0, label='expert', detour_prob=0.0,
+                         detour_len=(2, 6), noise_rng=None):
+    """
+    Roll out a demonstrator from start to goal and record every state.
+
+    With the defaults the demonstrator is the BFS expert and the dataset is
+    identical to stage 1. Imperfect demonstrators (all need `noise_rng`, kept
+    separate from `rng` so every condition sees exactly the same mazes):
+
+      noise_eps   — each step, take a uniformly random action (walls included)
+                    with this probability
+      detour_prob — at each junction on the shortest start→goal path, with
+                    this probability walk into a wrong-way opening for up to
+                    `detour_len` steps (never reversing) before the expert
+                    takes over again and backtracks; each junction triggers at
+                    most once per episode
+      label       — 'expert': label every state with the optimal action set
+                    (DART-style: imperfect states, clean labels)
+                    'executed': label with the action actually taken, as
+                    teleoperation logs would
+
+    Returns the dataset; `dataset.demo_stats` holds this call's episodes,
+    labels, fraction of labels that are not optimal, and mean demo length /
+    shortest path.
+    """
+    imperfect = noise_eps > 0 or detour_prob > 0
+    assert not imperfect or noise_rng is not None
+    assert label in ('expert', 'executed')
+    n_labels = n_bad = 0
+    len_ratios = []
     for size in sizes:
         env = MazeEnv(size=size, loop_prob=loop_prob, rng=rng)
         for _ in range(n_per_size):
             obs = env.reset()
             dist = bfs_distances(env.maze, env.goal_pos)
+            shortest = dist[env.start_pos[0], env.start_pos[1]]
+            on_path = (bfs_distances(env.maze, env.start_pos) + dist == shortest) \
+                if detour_prob > 0 else None
+            triggered, detour_left, came_from = set(), 0, None
             done = False
             while not done:
-                mask = optimal_action_mask(dist, env.agent_pos)
-                dataset.add(obs, mask)
-                obs, _, done, _ = env.step(int(np.argmax(mask)))
+                pos = tuple(env.agent_pos)
+                mask = optimal_action_mask(dist, pos)
+                action = int(np.argmax(mask))
+                if imperfect:
+                    wrong = [a for a, (dy, dx) in enumerate(MazeEnv.ACTIONS)
+                             if not mask[a] and dist[pos[0] + dy, pos[1] + dx] >= 0]
+                    if detour_left > 0:
+                        options = [a for a in wrong if a != came_from]
+                        if options:
+                            action = noise_rng.choice(options)
+                            detour_left -= 1
+                        else:
+                            detour_left = 0
+                    else:
+                        branches = [a for a in wrong if a != came_from]  # not back the way we came
+                        if (detour_prob > 0 and branches and on_path[pos]
+                                and pos not in triggered
+                                and noise_rng.random() < detour_prob):
+                            triggered.add(pos)
+                            action = noise_rng.choice(branches)
+                            detour_left = noise_rng.randint(*detour_len) - 1
+                    if noise_eps > 0 and noise_rng.random() < noise_eps:
+                        action = noise_rng.randrange(4)
+                if label == 'executed':
+                    target = np.zeros(4, dtype=bool)
+                    target[action] = True
+                else:
+                    target = mask
+                dataset.add(obs, target)
+                n_labels += 1
+                n_bad += not mask[action] if label == 'executed' else 0
+                came_from = action ^ 1  # U<->D, L<->R: the move that would undo this one
+                obs, _, done, _ = env.step(action)
+            len_ratios.append(env.steps / shortest)
+    dataset.demo_stats = {'episodes': n_per_size * len(sizes), 'labels': n_labels,
+                          'nonoptimal_label_frac': n_bad / max(n_labels, 1),
+                          'mean_len_ratio': float(np.mean(len_ratios))}
     return dataset
 
 

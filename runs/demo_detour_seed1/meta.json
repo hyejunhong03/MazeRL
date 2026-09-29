@@ -1,0 +1,18 @@
+{
+  "config": "detour",
+  "seed": 1,
+  "demos_per_size": 2000,
+  "demonstrator": {
+    "detour_prob": 1.0,
+    "label": "executed"
+  },
+  "demo_stats": {
+    "episodes": 8000,
+    "labels": 212658,
+    "nonoptimal_label_frac": 0.09706194923304085,
+    "mean_len_ratio": 1.190356825668237
+  },
+  "epochs": 30,
+  "train_loss": 0.2794288863379334,
+  "train_acc": 0.8648910456958556
+}

@@ -1,0 +1,39 @@
+{
+  "policy": "runs/po_map_ppo_seed1",
+  "test_set": "perfect_rs",
+  "sampled": true,
+  "results": {
+    "5": {
+      "success": 0.605,
+      "spl": 0.14021266755158943,
+      "collisions": 26.155,
+      "steps": 48.305,
+      "path_ratio": 6.379476584022038,
+      "n": 200
+    },
+    "7": {
+      "success": 0.26,
+      "spl": 0.05803094884624288,
+      "collisions": 71.925,
+      "steps": 126.945,
+      "path_ratio": 6.208218864468865,
+      "n": 200
+    },
+    "9": {
+      "success": 0.105,
+      "spl": 0.017090703949937877,
+      "collisions": 127.82,
+      "steps": 231.535,
+      "path_ratio": 7.411380682809253,
+      "n": 200
+    },
+    "11": {
+      "success": 0.065,
+      "spl": 0.006854677654461433,
+      "collisions": 202.745,
+      "steps": 354.99,
+      "path_ratio": 10.384132320670782,
+      "n": 200
+    }
+  }
+}

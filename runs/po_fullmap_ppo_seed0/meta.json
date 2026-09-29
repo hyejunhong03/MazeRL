@@ -1,0 +1,23 @@
+{
+  "args": {
+    "seed": 0,
+    "obs": "fullmap",
+    "fixed_start": false,
+    "expert": "privileged",
+    "demos": 4000,
+    "epochs": 30,
+    "dagger": false,
+    "dagger_init": 1000,
+    "dagger_rollouts": 500,
+    "dagger_epochs": 10,
+    "ppo": true,
+    "threads": 4
+  },
+  "train_success_last50": {
+    "5": 1.0,
+    "7": 0.98,
+    "9": 0.22,
+    "11": 0.08
+  },
+  "total_steps": 1020076
+}

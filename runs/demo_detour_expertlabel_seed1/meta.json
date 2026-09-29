@@ -1,0 +1,18 @@
+{
+  "config": "detour_expertlabel",
+  "seed": 1,
+  "demos_per_size": 2000,
+  "demonstrator": {
+    "detour_prob": 1.0,
+    "label": "expert"
+  },
+  "demo_stats": {
+    "episodes": 8000,
+    "labels": 212658,
+    "nonoptimal_label_frac": 0.0,
+    "mean_len_ratio": 1.190356825668237
+  },
+  "epochs": 30,
+  "train_loss": 0.04902531305635676,
+  "train_acc": 0.9837955778773355
+}

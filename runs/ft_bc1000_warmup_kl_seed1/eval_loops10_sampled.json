@@ -1,0 +1,39 @@
+{
+  "policy": "runs/ft_bc1000_warmup_kl_seed1",
+  "test_set": "loops10",
+  "sampled": true,
+  "results": {
+    "5": {
+      "success": 0.91,
+      "spl": 0.9085714285714286,
+      "collisions": 6.2,
+      "steps": 12.22,
+      "path_ratio": 1.0018315018315018,
+      "n": 200
+    },
+    "7": {
+      "success": 0.865,
+      "spl": 0.7108892150893118,
+      "collisions": 19.025,
+      "steps": 38.27,
+      "path_ratio": 1.5874965593173682,
+      "n": 200
+    },
+    "9": {
+      "success": 0.68,
+      "spl": 0.2508023614701757,
+      "collisions": 69.13,
+      "steps": 132.01,
+      "path_ratio": 3.8115036413749652,
+      "n": 200
+    },
+    "11": {
+      "success": 0.19,
+      "spl": 0.028810398678850966,
+      "collisions": 167.265,
+      "steps": 332.875,
+      "path_ratio": 8.30291443796006,
+      "n": 200
+    }
+  }
+}

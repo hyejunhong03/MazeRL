@@ -1,0 +1,39 @@
+{
+  "policy": "runs/demo_noisy_eps0.3_seed0",
+  "test_set": "perfect",
+  "sampled": true,
+  "results": {
+    "5": {
+      "success": 1.0,
+      "spl": 0.7351733266733267,
+      "collisions": 1.405,
+      "steps": 8.705,
+      "path_ratio": 1.4508333333333334,
+      "n": 200
+    },
+    "7": {
+      "success": 1.0,
+      "spl": 0.7361054346096756,
+      "collisions": 3.35,
+      "steps": 20.49,
+      "path_ratio": 1.4021279761904766,
+      "n": 200
+    },
+    "9": {
+      "success": 1.0,
+      "spl": 0.6053292685348031,
+      "collisions": 9.38,
+      "steps": 46.34,
+      "path_ratio": 1.7766865634365632,
+      "n": 200
+    },
+    "11": {
+      "success": 0.65,
+      "spl": 0.2143864689042453,
+      "collisions": 91.985,
+      "steps": 222.615,
+      "path_ratio": 3.7642201745305295,
+      "n": 200
+    }
+  }
+}

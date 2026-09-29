@@ -48,3 +48,27 @@ def test_dagger_with_beta_one_is_the_expert():
     succ = collect_dagger_states(ds, ActorCritic(121, 4, hidden=32), [7, 11], 5,
                                  random.Random(0), beta=1.0)
     assert succ == 1.0
+
+
+def test_imperfect_demos_share_mazes_and_label_correctly():
+    clean = collect_expert_demos(Dataset(121), [9], 20, random.Random(4))
+    noisy = collect_expert_demos(Dataset(121), [9], 20, random.Random(4),
+                                 noise_eps=0.3, label='executed',
+                                 noise_rng=random.Random(1))
+    dart = collect_expert_demos(Dataset(121), [9], 20, random.Random(4),
+                                noise_eps=0.3, noise_rng=random.Random(1))
+    # same mazes → identical first observation; same noise stream → same states
+    assert np.array_equal(clean.obs[0], noisy.obs[0])
+    assert len(noisy) == len(dart) > len(clean)
+    assert all(np.array_equal(a, b) for a, b in zip(noisy.obs, dart.obs))
+    assert all(m.sum() == 1 for m in noisy.mask)
+    assert noisy.demo_stats['nonoptimal_label_frac'] > 0.1
+    assert dart.demo_stats['nonoptimal_label_frac'] == 0
+
+
+def test_detours_leave_the_path_and_come_back():
+    d = collect_expert_demos(Dataset(121), [11], 30, random.Random(0),
+                             detour_prob=1.0, label='executed',
+                             noise_rng=random.Random(0))
+    assert 1.05 < d.demo_stats['mean_len_ratio'] < 2.0
+    assert 0 < d.demo_stats['nonoptimal_label_frac'] < 0.3

@@ -1,0 +1,18 @@
+{
+  "config": "noisy_eps0.1",
+  "seed": 1,
+  "demos_per_size": 2000,
+  "demonstrator": {
+    "noise_eps": 0.1,
+    "label": "executed"
+  },
+  "demo_stats": {
+    "episodes": 8000,
+    "labels": 190536,
+    "nonoptimal_label_frac": 0.07574421631607675,
+    "mean_len_ratio": 1.1114009046987638
+  },
+  "epochs": 30,
+  "train_loss": 0.42384593060941894,
+  "train_acc": 0.8897373724725538
+}

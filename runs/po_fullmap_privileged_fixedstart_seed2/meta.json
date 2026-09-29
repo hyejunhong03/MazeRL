@@ -1,0 +1,22 @@
+{
+  "args": {
+    "seed": 2,
+    "obs": "fullmap",
+    "fixed_start": true,
+    "expert": "privileged",
+    "demos": 4000,
+    "epochs": 30,
+    "dagger": false,
+    "dagger_init": 1000,
+    "dagger_rollouts": 500,
+    "dagger_epochs": 10,
+    "ppo": false,
+    "threads": 2
+  },
+  "curve": [
+    {
+      "labels": 341862,
+      "train_acc": 0.9990990516641218
+    }
+  ]
+}

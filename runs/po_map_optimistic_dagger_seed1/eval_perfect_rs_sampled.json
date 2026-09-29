@@ -1,0 +1,39 @@
+{
+  "policy": "runs/po_map_optimistic_dagger_seed1",
+  "test_set": "perfect_rs",
+  "sampled": true,
+  "results": {
+    "5": {
+      "success": 1.0,
+      "spl": 1.0,
+      "collisions": 0.0,
+      "steps": 5.06,
+      "path_ratio": 1.0,
+      "n": 200
+    },
+    "7": {
+      "success": 1.0,
+      "spl": 0.8403955627705628,
+      "collisions": 0.0,
+      "steps": 14.1,
+      "path_ratio": 1.282642857142857,
+      "n": 200
+    },
+    "9": {
+      "success": 0.965,
+      "spl": 0.7751079281119718,
+      "collisions": 3.47,
+      "steps": 34.505,
+      "path_ratio": 1.3813474522023743,
+      "n": 200
+    },
+    "11": {
+      "success": 0.655,
+      "spl": 0.4649658343674108,
+      "collisions": 57.94,
+      "steps": 165.155,
+      "path_ratio": 2.061000774484367,
+      "n": 200
+    }
+  }
+}

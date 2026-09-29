@@ -1,0 +1,39 @@
+{
+  "policy": "runs/po_fullmap_privileged_fixedstart_seed2",
+  "test_set": "perfect",
+  "sampled": true,
+  "results": {
+    "5": {
+      "success": 1.0,
+      "spl": 1.0,
+      "collisions": 0.0,
+      "steps": 6.0,
+      "path_ratio": 1.0,
+      "n": 200
+    },
+    "7": {
+      "success": 1.0,
+      "spl": 1.0,
+      "collisions": 0.0,
+      "steps": 14.63,
+      "path_ratio": 1.0,
+      "n": 200
+    },
+    "9": {
+      "success": 1.0,
+      "spl": 0.9995262096774193,
+      "collisions": 0.015,
+      "steps": 25.935,
+      "path_ratio": 1.0005,
+      "n": 200
+    },
+    "11": {
+      "success": 0.97,
+      "spl": 0.959575158657577,
+      "collisions": 8.86,
+      "steps": 49.775,
+      "path_ratio": 1.0248531845859572,
+      "n": 200
+    }
+  }
+}

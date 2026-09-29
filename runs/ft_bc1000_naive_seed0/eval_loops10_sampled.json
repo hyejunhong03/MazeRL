@@ -1,0 +1,39 @@
+{
+  "policy": "runs/ft_bc1000_naive_seed0",
+  "test_set": "loops10",
+  "sampled": true,
+  "results": {
+    "5": {
+      "success": 0.91,
+      "spl": 0.8996428571428572,
+      "collisions": 6.52,
+      "steps": 12.285,
+      "path_ratio": 1.0137362637362637,
+      "n": 200
+    },
+    "7": {
+      "success": 0.025,
+      "spl": 0.008342014283357296,
+      "collisions": 115.575,
+      "steps": 144.61,
+      "path_ratio": 5.765,
+      "n": 200
+    },
+    "9": {
+      "success": 0.0,
+      "spl": 0.0,
+      "collisions": 111.34,
+      "steps": 243.0,
+      "path_ratio": NaN,
+      "n": 200
+    },
+    "11": {
+      "success": 0.005,
+      "spl": 0.0002694610778443114,
+      "collisions": 127.145,
+      "steps": 362.855,
+      "path_ratio": 18.555555555555557,
+      "n": 200
+    }
+  }
+}

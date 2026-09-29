@@ -1,0 +1,39 @@
+{
+  "policy": "runs/demo_dart_eps0.1_seed2",
+  "test_set": "loops10",
+  "sampled": true,
+  "results": {
+    "5": {
+      "success": 0.91,
+      "spl": 0.9092857142857143,
+      "collisions": 5.255,
+      "steps": 12.215,
+      "path_ratio": 1.000915750915751,
+      "n": 200
+    },
+    "7": {
+      "success": 0.78,
+      "spl": 0.732709830533872,
+      "collisions": 29.355,
+      "steps": 45.84,
+      "path_ratio": 1.254193376068376,
+      "n": 200
+    },
+    "9": {
+      "success": 0.73,
+      "spl": 0.5934775870015748,
+      "collisions": 50.255,
+      "steps": 91.1,
+      "path_ratio": 1.677556575844247,
+      "n": 200
+    },
+    "11": {
+      "success": 0.32,
+      "spl": 0.16235454473411737,
+      "collisions": 159.385,
+      "steps": 275.805,
+      "path_ratio": 2.915741758281446,
+      "n": 200
+    }
+  }
+}

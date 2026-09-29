@@ -11,11 +11,12 @@ from mazerl.evaluation import (OraclePolicy, RandomPolicy, evaluate,
                                load_test_set, make_test_set, save_test_set)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LEGACY_COMMIT = '7a7264e'  # last commit with MazeEnv defined inside maze_rl_project.py
 
 
 def _legacy_env_class():
-    """MazeEnv as it was in the first commit's maze_rl_project.py."""
-    src = subprocess.run(['git', 'show', 'HEAD:maze_rl_project.py'], cwd=ROOT,
+    """MazeEnv as it was before the refactor (commit LEGACY_COMMIT)."""
+    src = subprocess.run(['git', 'show', f'{LEGACY_COMMIT}:maze_rl_project.py'], cwd=ROOT,
                          capture_output=True, text=True, check=True).stdout
     start = src.index('class MazeEnv:')
     end = src.index('# ═', start)

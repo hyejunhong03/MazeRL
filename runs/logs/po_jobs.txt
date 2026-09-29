@@ -1,0 +1,27 @@
+--seed 0 --obs map --expert privileged --dagger
+--seed 0 --obs map --expert optimistic --dagger
+--seed 0 --obs map --ppo
+--seed 0 --obs local --ppo
+--seed 0 --obs map --expert privileged
+--seed 0 --obs map --expert optimistic
+--seed 0 --obs local --expert privileged
+--seed 0 --obs local --expert optimistic
+--seed 0 --obs full --expert privileged
+--seed 1 --obs map --expert privileged --dagger
+--seed 1 --obs map --expert optimistic --dagger
+--seed 1 --obs map --ppo
+--seed 1 --obs local --ppo
+--seed 1 --obs map --expert privileged
+--seed 1 --obs map --expert optimistic
+--seed 1 --obs local --expert privileged
+--seed 1 --obs local --expert optimistic
+--seed 1 --obs full --expert privileged
+--seed 2 --obs map --expert privileged --dagger
+--seed 2 --obs map --expert optimistic --dagger
+--seed 2 --obs map --ppo
+--seed 2 --obs local --ppo
+--seed 2 --obs map --expert privileged
+--seed 2 --obs map --expert optimistic
+--seed 2 --obs local --expert privileged
+--seed 2 --obs local --expert optimistic
+--seed 2 --obs full --expert privileged

@@ -1,0 +1,39 @@
+{
+  "policy": "runs/demo_detour_seed0",
+  "test_set": "loops10",
+  "sampled": false,
+  "results": {
+    "5": {
+      "success": 0.91,
+      "spl": 0.91,
+      "collisions": 6.57,
+      "steps": 12.21,
+      "path_ratio": 1.0,
+      "n": 200
+    },
+    "7": {
+      "success": 0.665,
+      "spl": 0.6548214285714287,
+      "collisions": 31.575,
+      "steps": 59.065,
+      "path_ratio": 1.0230576441102757,
+      "n": 200
+    },
+    "9": {
+      "success": 0.265,
+      "spl": 0.2555994005994006,
+      "collisions": 80.64,
+      "steps": 185.275,
+      "path_ratio": 1.046693348580141,
+      "n": 200
+    },
+    "11": {
+      "success": 0.01,
+      "spl": 0.0075,
+      "collisions": 204.8,
+      "steps": 359.74,
+      "path_ratio": 1.5,
+      "n": 200
+    }
+  }
+}

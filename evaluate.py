@@ -24,6 +24,10 @@ TEST_SETS = {
     'perfect': dict(sizes=(5, 7, 9, 11), n_per_size=200, seed=12345),
     'loops10': dict(sizes=(5, 7, 9, 11), n_per_size=200, seed=23456,
                     loop_prob=0.1),
+    # random start (goal = BFS-furthest from it): with the fixed (1,1) start an
+    # optimistic planner on partial observations is already optimal
+    'perfect_rs': dict(sizes=(5, 7, 9, 11), n_per_size=200, seed=34567,
+                       random_start=True),
 }
 
 
@@ -36,11 +40,16 @@ def get_test_set(name):
     return load_test_set(path)
 
 
-def evaluate_and_save(model, out_dir, label, obs_dim=121):
-    """Greedy + sampled evaluation on every test set → out_dir/eval_*.json."""
-    for name in TEST_SETS:
+def evaluate_and_save(model, out_dir, label, obs_dim=121, make_policy=None,
+                      test_sets=None):
+    """Greedy + sampled evaluation on every test set → out_dir/eval_*.json.
+
+    `make_policy(sample)` overrides the default full-observation ModelPolicy.
+    """
+    for name in (test_sets or TEST_SETS):
         for sample, suffix in [(False, ''), (True, '_sampled')]:
-            policy = ModelPolicy(model, obs_dim=obs_dim, sample=sample)
+            policy = (make_policy(sample) if make_policy is not None
+                      else ModelPolicy(model, obs_dim=obs_dim, sample=sample))
             results = evaluate(policy, get_test_set(name))
             print(format_table(results, f"[{label}] test_{name}{suffix}"))
             with open(os.path.join(out_dir, f'eval_{name}{suffix}.json'), 'w') as f:

@@ -1,0 +1,39 @@
+{
+  "policy": "runs/po_local_privileged_seed2",
+  "test_set": "perfect_rs",
+  "sampled": true,
+  "results": {
+    "5": {
+      "success": 1.0,
+      "spl": 0.9983333333333333,
+      "collisions": 0.0,
+      "steps": 5.07,
+      "path_ratio": 1.0025,
+      "n": 200
+    },
+    "7": {
+      "success": 0.905,
+      "spl": 0.722522552262594,
+      "collisions": 0.0,
+      "steps": 32.295,
+      "path_ratio": 1.7527361220731383,
+      "n": 200
+    },
+    "9": {
+      "success": 0.795,
+      "spl": 0.570880270939629,
+      "collisions": 0.035,
+      "steps": 78.18,
+      "path_ratio": 1.8409917301426735,
+      "n": 200
+    },
+    "11": {
+      "success": 0.61,
+      "spl": 0.37371434358478367,
+      "collisions": 0.39,
+      "steps": 183.35,
+      "path_ratio": 2.345506507955437,
+      "n": 200
+    }
+  }
+}

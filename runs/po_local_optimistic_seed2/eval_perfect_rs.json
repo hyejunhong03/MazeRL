@@ -1,0 +1,39 @@
+{
+  "policy": "runs/po_local_optimistic_seed2",
+  "test_set": "perfect_rs",
+  "sampled": false,
+  "results": {
+    "5": {
+      "success": 1.0,
+      "spl": 1.0,
+      "collisions": 0.0,
+      "steps": 5.06,
+      "path_ratio": 1.0,
+      "n": 200
+    },
+    "7": {
+      "success": 0.645,
+      "spl": 0.645,
+      "collisions": 0.0,
+      "steps": 59.255,
+      "path_ratio": 1.0,
+      "n": 200
+    },
+    "9": {
+      "success": 0.365,
+      "spl": 0.365,
+      "collisions": 0.0,
+      "steps": 161.085,
+      "path_ratio": 1.0,
+      "n": 200
+    },
+    "11": {
+      "success": 0.09,
+      "spl": 0.09,
+      "collisions": 0.0,
+      "steps": 332.63,
+      "path_ratio": 1.0,
+      "n": 200
+    }
+  }
+}

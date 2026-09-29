@@ -1,0 +1,39 @@
+{
+  "policy": "runs/po_map_optimistic_seed1",
+  "test_set": "perfect",
+  "sampled": true,
+  "results": {
+    "5": {
+      "success": 1.0,
+      "spl": 0.9978571428571429,
+      "collisions": 0.015,
+      "steps": 6.015,
+      "path_ratio": 1.0025,
+      "n": 200
+    },
+    "7": {
+      "success": 1.0,
+      "spl": 0.9987330316742081,
+      "collisions": 0.02,
+      "steps": 14.65,
+      "path_ratio": 1.0013541666666665,
+      "n": 200
+    },
+    "9": {
+      "success": 0.99,
+      "spl": 0.9753544863689708,
+      "collisions": 0.48,
+      "steps": 28.865,
+      "path_ratio": 1.0298292616474434,
+      "n": 200
+    },
+    "11": {
+      "success": 0.855,
+      "spl": 0.7993299382436808,
+      "collisions": 36.92,
+      "steps": 92.34,
+      "path_ratio": 1.1822102766650184,
+      "n": 200
+    }
+  }
+}

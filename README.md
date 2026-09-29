@@ -12,22 +12,29 @@
 
 ## 실험 결과
 
-고정 테스트 세트(perfect, 크기별 200개), seed 3~4개, 최종 모델 기준 성공률(평균 ± 표준편차):
+고정 테스트 세트(크기별 200개), seed 3~4개, 최종 모델 기준 성공률(평균 ± 표준편차). 11×11 기준:
 
-| 방법 | 전문가 라벨 | 9×9 | 11×11 (greedy) | 11×11 (sampled) |
-|------|------|-----|-----|-------|
-| PPO v3 (MLP 3층) | – | 0% | 0% | 1±1% |
-| BC, 시연 1000개/크기 | 8.6만 | 83±4% | 2±1% | 44±4% |
-| BC, 시연 4000개/크기 | 34만 | **100%** | **34±6%** | **79±2%** |
-| DAgger (BC-1000에서 시작) | 34.7만 | 97±5% | 23±1% | 55±2% |
-| 무작위 정책 | – | 4% | 1% | – |
-| BFS oracle | – | 100% | 100% | – |
+| 방법 | 입력 인코딩 | 출발 | 11×11 (greedy) | 11×11 (sampled) | 루프 미로 11×11 (greedy) |
+|------|------|-----|-----|-------|------|
+| PPO v3 | 스칼라 | 모서리 | 0% | 1±1% | 0% |
+| PPO v3 | one-hot 평면 | 모서리 | 0% | 2±1% | 0% |
+| PPO + 로컬 5×5 시야 (옛 v5 재구현) | 로컬 | 모서리 | 0% | 26±4% | 1% |
+| BC, 시연 4000개/크기 | 스칼라 | 모서리 | 33±3% | 79±2% | 9% |
+| BC, 시연 16000개/크기 | 스칼라 | 모서리 | 78±1% | 97±2% | 22% |
+| **BC, 시연 4000개/크기** | **one-hot 평면** | 모서리 | **96±1%** | **98±1%** | **58%** |
+| BC, **부분 관측**(누적 지도, 5×5 시야) | one-hot 평면 | 무작위 | 70±3% | 75±1% | 59% |
+| BFS oracle | – | – | 100% | – | 100% |
 
-5×5·7×7은 모든 모방학습 방법에서 100%.
+5×5·7×7은 모든 모방학습 방법에서 100%. 부분 관측 행은 무작위 출발 테스트셋 기준.
 
-- BFS 전문가 시연을 모방한 BC가 PPO를 크게 앞선다. PPO는 9×9 이상에서 무작위 정책과 비슷하다.
-- 같은 라벨 예산이면 DAgger보다 전문가 시연을 더 모으는 쪽이 나았다.
-- 이전 README에 적혀 있던 "PPO v3 9×9 ~70%, 11×11 ~50%"는 재현되지 않았고, 커밋된 결과 그림(9×9 4%, 11×11 2%)과도 맞지 않아 수정했다.
+**핵심 결과**
+- **전문가 시연 기반 BC가 PPO를 압도한다.** PPO는 입력 인코딩을 바꿔도 9×9 이상을 풀지 못한다.
+- **입력 인코딩이 가장 큰 변수였다.** 같은 데이터에서 스칼라를 one-hot 평면으로만 바꿔도 11×11이 33%→96%로 오른다. 시연을 4배로 늘린 효과(78%)보다 크다.
+- **부분 관측에서도 전체 지도를 아는 전문가를 모방하는 편이 낫다.** 누적 지도 학생은 privileged 전문가를 따라 했을 때(70%)가 모방 가능한 optimistic 전문가를 따라 했을 때(53%)보다 좋았다.
+- **같은 라벨 예산이면 DAgger보다 전문가 시연을 더 모으는 쪽이 나았다**(전체 관측, 부분 관측 모두).
+- **시연 품질은 틀린 양보다 틀린 방식이 중요했다.** 무작위 실수(7.5%)보다 갈림길에서 막다른 길로 들어가는 체계적 습관(9.7%)이 9×9 성공률을 훨씬 크게 떨어뜨렸다(90% vs 47%, 스칼라 인코딩).
+- **BC 정책을 PPO로 그대로 fine-tuning하면 정책이 무너진다.** critic 분리와 KL 페널티를 함께 써야 유지되고, 그래도 BC를 넘지 못했다.
+- 이전 README에 적혀 있던 "PPO v3 9×9 ~70%, 11×11 ~50%"는 재현되지 않아 수정했다. 커밋된 결과 그림에도 9×9 4%, 11×11 2%로 찍혀 있었다. 반면 로컬 관측 PPO(v5)의 학습 중 수치는 재현됐다.
 - 자세한 설정과 해석은 [EXPERIMENTS.md](EXPERIMENTS.md) 참고.
 
 ### 평가 지표
@@ -41,7 +48,7 @@
 | Collisions | 에피소드당 벽 충돌 횟수 |
 | Path ratio | 성공한 에피소드의 (실제 스텝 / 최단 경로) |
 
-테스트 세트는 두 가지다. `perfect`는 학습 분포와 같은 DFS 완전 미로이고, `loops10`은 내부 벽의 10%를 뚫어 경로가 여러 개인 미로다.
+테스트 세트는 세 가지다. `perfect`는 학습 분포와 같은 DFS 완전 미로(모서리 출발)이고, `loops10`은 내부 벽의 10%를 뚫어 경로가 여러 개인 미로, `perfect_rs`는 출발점이 무작위인 완전 미로다.
 
 ## 환경
 
@@ -86,6 +93,16 @@ python3 evaluate.py --policy oracle
 # seed 간 평균 ± 표준편차
 python3 summarize.py runs/ppo_seed*/eval_perfect_sampled.json
 
+# 시연 수(n250~n16000)와 품질(noisy, DART, detour) 실험
+python3 train_demos.py --seed 0 --config all
+
+# 부분 관측: 관측(full/fullmap/local/map) × 전문가(privileged/optimistic)
+python3 train_partial.py --seed 0 --obs map --expert privileged
+python3 train_partial.py --seed 0 --obs local --ppo
+
+# BC 체크포인트를 PPO로 fine-tuning (train_imitation.py 이후)
+python3 train_finetune.py --seed 0 --variant warmup_kl --init bc2000 --separate-critic --tag _sep
+
 # 기존 실험 스크립트 (결과 그림 생성)
 python3 maze_rl_project.py        # PPO v3
 python3 maze_dqn_project.py       # DQN + PER
@@ -104,10 +121,14 @@ MazeRL/
 ├── mazerl/
 │   ├── env.py              # MazeEnv (모든 스크립트 공용), BFS 거리
 │   ├── ppo.py              # Actor-Critic, GAE, PPO, 커리큘럼 학습 루프
-│   ├── imitation.py        # BFS 전문가 라벨, Behavior Cloning, DAgger
+│   ├── imitation.py        # BFS 전문가 라벨, Behavior Cloning, DAgger, 불완전 시연자
+│   ├── partial.py          # 로컬 시야, 누적 지도, privileged/optimistic 전문가
 │   └── evaluation.py       # 고정 테스트 세트, 정책 래퍼, 지표
 ├── train_ppo.py            # seed별 학습 + 평가 → runs/ppo_seed<N>/
 ├── train_imitation.py      # BC / DAgger 학습 + 평가 → runs/{bc*,dagger}_seed<N>/
+├── train_finetune.py       # BC → PPO fine-tuning 변형들 → runs/ft_*_seed<N>/
+├── train_demos.py          # 시연 수·품질 실험 → runs/demo_*_seed<N>/
+├── train_partial.py        # 부분 관측·인코딩 실험 → runs/po_*_seed<N>/
 ├── evaluate.py             # 체크포인트 / oracle / random 평가
 ├── summarize.py            # seed 간 집계
 ├── tests/                  # 환경 호환성, 테스트 세트, 지표 검증
@@ -121,7 +142,7 @@ MazeRL/
 
 ## 현재까지의 관찰
 
-- 전역 관측 PPO는 9×9 이상에서 무작위 정책 수준이다. 커리큘럼 후반 학습이 앞 단계 성능도 지운다.
-- 모방학습의 병목은 처음 보는 미로에 대한 일반화다. 전문가 데이터를 늘리면 11×11 성능이 꾸준히 오른다.
+- 스칼라 한 칸 한 값 인코딩은 MLP에게 불리하다. 1~3단계의 절대 수치는 이 인코딩 기준이다.
+- 모서리 출발 미로에서는 5×5 시야만으로 낙관적 계획을 세워도 항상 최단 경로가 나온다. 그래서 부분 관측 실험은 무작위 출발로 했다.
+- PPO는 인코딩과 무관하게 큰 미로에서 실패한다. 로컬 관측이 PPO에는 가장 나았다.
 - 결정론적(greedy) 정책은 벽에 부딪히면 같은 관측을 받아 무한 반복한다. 그래서 평가는 greedy와 sampled를 모두 보고한다.
-- perfect 미로에서만 학습한 정책은 루프 있는 미로로 잘 일반화되지 않는다.
