@@ -1,14 +1,20 @@
 # MazeRL
 
-절차적 생성 미로 환경에서 강화학습 에이전트가 커리큘럼 학습을 통해 점점 어려운 미로를 풀어나가는 프로젝트입니다.
+절차적으로 생성한 미로에서 **전문가 시연 기반 모방학습(BC, DAgger)**과 **강화학습(PPO)**을 같은 평가 체계로 비교하는 프로젝트입니다. 시연의 양과 질, BC → RL fine-tuning, 부분 관측(로컬 시야, 누적 지도)까지 다룹니다.
+
+<p align="center">
+  <img src="figures/rollout_compare.gif" width="520" alt="같은 11×11 미로에서 PPO는 헤매고, one-hot 입력 BC는 44스텝 최단 경로로 도착">
+  <img src="figures/partial_explore.gif" width="260" alt="5×5 시야와 누적 지도로 탐색하는 정책: 막다른 길에 들어갔다가 되돌아와 골에 도착">
+</p>
 
 ## 주요 특징
 
-- **절차적 미로 생성**: 재귀적 백트래킹(랜덤 DFS) 알고리즘으로 매번 새로운 미로 생성
-- **커리큘럼 학습**: 5×5 → 7×7 → 9×9 → 11×11 단계적 난이도 상승
-- **PPO (Proximal Policy Optimization)**: Actor-Critic, GAE, Clipped Surrogate 구현
-- **다양한 알고리즘 실험**: PPO, DQN+PER, PPO+LSTM 비교 분석
-- **시각화**: 보상 곡선, 성공률, 미로 풀이 경로, 가치 함수 히트맵, 정책 맵
+- **절차적 미로 생성**: 랜덤 DFS 완전 미로(5×5~11×11), 루프 있는 미로, 무작위 출발점
+- **고정 평가 체계**: 크기별 200개 테스트 미로, seed 3~4개 평균 ± 표준편차, 성공률·SPL·충돌·경로 효율
+- **모방학습**: BFS 전문가 → Behavior Cloning, DAgger, 불완전 시연(무작위 실수, 체계적 우회 습관, DART)
+- **강화학습**: PPO(Actor-Critic, GAE, clipping) 직접 구현, BC 초기화 fine-tuning(critic 분리, KL 페널티)
+- **부분 관측**: 5×5 로컬 시야, 누적 점유 지도, 전체 지도를 아는 전문가 vs 지도만 보는 전문가
+- **재현성**: 모든 표와 그림은 `runs/`의 결과 JSON에서 스크립트로 재생성(`make_figures.py`)
 
 ## 실험 결과
 
@@ -37,6 +43,23 @@
 - 이전 README에 적혀 있던 "PPO v3 9×9 ~70%, 11×11 ~50%"는 재현되지 않아 수정했다. 커밋된 결과 그림에도 9×9 4%, 11×11 2%로 찍혀 있었다. 반면 로컬 관측 PPO(v5)의 학습 중 수치는 재현됐다.
 - 자세한 설정과 해석은 [EXPERIMENTS.md](EXPERIMENTS.md) 참고.
 
+### 그래프
+
+<p align="center"><img src="figures/headline.png" width="760" alt="방법별 11×11 성공률"></p>
+
+<details>
+<summary><b>세부 실험 그래프 4개</b>: 시연 수, 시연 품질, BC→PPO fine-tuning, 부분 관측</summary>
+
+<p align="center"><img src="figures/demo_scaling.png" width="620" alt="시연 수에 따른 11×11 성공률"></p>
+
+<p align="center"><img src="figures/demo_quality.png" width="760" alt="시연 품질에 따른 9×9 성공률"></p>
+
+<p align="center"><img src="figures/finetune_curves.png" width="820" alt="BC 초기화 PPO fine-tuning 검증 곡선"></p>
+
+<p align="center"><img src="figures/partial_observation.png" width="720" alt="부분 관측에서 관측 종류와 전문가별 11×11 성공률"></p>
+
+</details>
+
 ### 평가 지표
 
 `evaluate.py`로 계산한다. 학습 중 성공률이 아니라, 학습이 끝난 정책을 고정 미로에서 평가한다.
@@ -53,7 +76,14 @@
 ## 환경
 
 ### 관측 (Observation)
-미로 격자를 1차원으로 펼친 벡터. 벽(1), 통로(0), 에이전트(2), 골(3)을 0~1로 정규화.
+| 이름 | 내용 | 차원 |
+|------|------|------|
+| `full` (스칼라) | 미로 전체를 1차원으로 펼친 벡터. 벽(1)·통로(0)·에이전트(2)·골(3)을 3으로 나눔. 원래 설정 | 121 |
+| `fullmap` (one-hot) | 미로 전체를 평면 5개(통로, 벽, 방문, 에이전트, 골)로 표현 | 605 |
+| `local` | 에이전트 주변 5×5 시야(벽, 골) + 골 상대 좌표 | 52 |
+| `map` | 5×5 시야로 본 칸만 누적한 지도. `fullmap`과 같은 평면, 미탐색 칸은 0 | 605 |
+
+작은 미로는 11×11 프레임 왼쪽 위에 배치해 네트워크 하나로 모든 크기를 처리한다.
 
 ### 행동 (Action)
 4방향 이동: 상(0), 하(1), 좌(2), 우(3)
@@ -63,7 +93,9 @@
 |--------|------|
 | 골 도달 | +10.0 + maze_size |
 | 벽 충돌 | -0.2 |
-| 매 스텝 | -0.05 + 거리 변화 보상 |
+| 매 스텝 | -0.05 + 0.1 × (맨해튼 거리 감소량) |
+
+PPO만 보상을 쓴다. 맨해튼 거리 보상은 미로와 맞지 않는다. 최단 경로 스텝의 33~40%가 맨해튼 거리를 늘리기 때문이다([EXPERIMENTS.md](EXPERIMENTS.md) 2단계).
 
 ## 실행 방법
 
@@ -108,6 +140,9 @@ python3 maze_rl_project.py        # PPO v3
 python3 maze_dqn_project.py       # DQN + PER
 python3 maze_ppo_lstm_project.py  # PPO + LSTM
 
+# README 그림·GIF 재생성 (runs/ 결과 기반)
+python3 make_figures.py
+
 # 테스트
 python3 -m pytest -q tests
 ```
@@ -129,6 +164,7 @@ MazeRL/
 ├── train_finetune.py       # BC → PPO fine-tuning 변형들 → runs/ft_*_seed<N>/
 ├── train_demos.py          # 시연 수·품질 실험 → runs/demo_*_seed<N>/
 ├── train_partial.py        # 부분 관측·인코딩 실험 → runs/po_*_seed<N>/
+├── make_figures.py         # README 그림·GIF 생성 → figures/
 ├── evaluate.py             # 체크포인트 / oracle / random 평가
 ├── summarize.py            # seed 간 집계
 ├── tests/                  # 환경 호환성, 테스트 세트, 지표 검증
@@ -136,6 +172,7 @@ MazeRL/
 ├── maze_rl_project.py      # PPO v3 실험 + 결과 그림
 ├── maze_dqn_project.py     # Dueling Double DQN + PER
 ├── maze_ppo_lstm_project.py# PPO + LSTM
+├── figures/                # README 그림·GIF
 ├── EXPERIMENTS.md          # 실험 기록 (재현 검증 포함)
 └── results/                # 기존 결과 그림, 모델
 ```
